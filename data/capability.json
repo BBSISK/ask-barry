@@ -5,7 +5,7 @@
     "name": "Barry Sisk",
     "short_name": "Barry"
   },
-  "generated_at": "2026-12-10T18:29:50Z",
+  "generated_at": "2026-12-11T19:45:55Z",
   "sources": {
     "repos": [
       "BBSISK",
@@ -16,6 +16,7 @@
       "agentmath_showcase",
       "ask-barry",
       "aws-ec2-web-server",
+      "coin-dash",
       "dice-roll-api",
       "housing-pipeline-ireland",
       "hows-the-driving",
@@ -26,7 +27,8 @@
       "stove-inversion",
       "taxi-mum-dad",
       "wall_inspector",
-      "where-am-i"
+      "where-am-i",
+      "yule-love-this"
     ]
   },
   "tiers": [
@@ -72,13 +74,15 @@
           "In My Time",
           "hows-the-driving",
           "taxi-mum-dad",
-          "where-am-i"
+          "where-am-i",
+          "yule-love-this"
         ],
         "2": [
           "Ask Barry",
           "In My Time",
           "hows-the-driving",
-          "taxi-mum-dad"
+          "taxi-mum-dad",
+          "yule-love-this"
         ],
         "3": [
           "Ask Barry",
@@ -114,6 +118,19 @@
           "quote": "One Flask app with a blueprint pair per product (page routes plus a JSON API), each with its own schema module and no cross-module foreign keys",
           "kind": "application",
           "first_committed": "2026-09-25"
+        },
+        {
+          "tier": 2,
+          "repo": "yule-love-this",
+          "path": "README.md",
+          "heading": "Yule Love This > Run it locally",
+          "url": "https://github.com/BBSISK/yule-love-this/blob/eebdd3f00461c5c9e07662345492076aa9941a53/README.md#run-it-locally",
+          "project": "yule-love-this",
+          "source_type": "github_readme",
+          "verified_by": "self",
+          "quote": "flask --app wsgi init-db flask --app wsgi run --port 5000 Tests: `python -m pytest -q tests` (14 tests: sign-in, privacy, purge, metadata stripping, export/delete).",
+          "kind": "practice",
+          "first_committed": "2026-12-10"
         },
         {
           "tier": 2,
@@ -163,7 +180,7 @@
           "project": "taxi-mum-dad",
           "source_type": "github_readme",
           "verified_by": "self",
-          "quote": "Python 3.12 · Flask 3 · Flask-SQLAlchemy / SQLAlchemy 2",
+          "quote": "Python 3.12 · Flask 3 · Flask-SQLAlchemy / SQLAlchemy 2 · PostgreSQL (Neon) · psycopg 3 · gunicorn · Render",
           "kind": "practice",
           "first_committed": "2026-11-01"
         },
@@ -179,19 +196,6 @@
           "quote": "flask --app app run --debug # http://127.0.0.1:5000 (SQLite file taxi.db)",
           "kind": "practice",
           "first_committed": "2026-11-01"
-        },
-        {
-          "tier": 1,
-          "repo": "my30words_showcase",
-          "path": "README.md",
-          "heading": "✍️ Brief > Tech stack",
-          "url": "https://github.com/BBSISK/my30words_showcase/blob/59ea4492dc89a13dd7b91003a74c24252bbeaedd/README.md#tech-stack",
-          "project": "Brief",
-          "source_type": "github_readme",
-          "verified_by": "self",
-          "quote": "Backend | Python, Flask, scheduled jobs",
-          "kind": "application",
-          "first_committed": "2026-09-25"
         }
       ],
       "depth": {
@@ -251,19 +255,6 @@
           "source_type": "github_readme",
           "verified_by": "self",
           "quote": "Ask Barry was built on Azure. Stage 10 runs the same answer evaluation through Amazon Bedrock on AWS... python -m scripts.evaluate_answers --providers azure-openai bedrock-claude bedrock-nova --save",
-          "kind": "application",
-          "first_committed": "2026-09-27"
-        },
-        {
-          "tier": 4,
-          "repo": "ask-barry",
-          "path": "docs/azure-setup.md",
-          "heading": "Stage 3: Azure setup > Step 7: Verify",
-          "url": "https://github.com/BBSISK/ask-barry/blob/9945cdc95432766ebb35365092c879f07a297f72/docs/azure-setup.md#step-7-verify",
-          "project": "Ask Barry",
-          "source_type": "github_readme",
-          "verified_by": "self",
-          "quote": "PASS Azure OpenAI embeddings: 1536-dimension vector PASS Azure OpenAI chat: model replied 'ready' PASS Azure AI Search: reachable, 0 index(es) so far",
           "kind": "application",
           "first_committed": "2026-09-27"
         },
@@ -344,6 +335,19 @@
           "quote": "AWS Lambda runs the handler in `lambda/index.mjs` (ES module) only when a request arrives. No server to manage. - Amazon API Gateway gives the function a public HTTPS endpoint and routes `GET /roll` to it. - AWS SAM (Serverless Application",
           "kind": "practice",
           "first_committed": "2026-10-24"
+        },
+        {
+          "tier": 2,
+          "repo": "aws-ec2-web-server",
+          "path": "README.md",
+          "heading": "EC2 web server: manual build → User data → Terraform > 1. Manual build",
+          "url": "https://github.com/BBSISK/aws-ec2-web-server/blob/73626df31a85c4e76c3b521fae71a8dda3aa577c/README.md#1-manual-build",
+          "project": "aws-ec2-web-server",
+          "source_type": "github_readme",
+          "verified_by": "self",
+          "quote": "- Installed Apache (`httpd`), started it and enabled it so it comes back after a reboot, then replaced the default page.",
+          "kind": "practice",
+          "first_committed": "2026-11-01"
         }
       ],
       "depth": {
@@ -440,7 +444,7 @@
           "project": "aws-ec2-web-server",
           "source_type": "github_readme",
           "verified_by": "self",
-          "quote": "The whole stack is defined in Terraform, so one command creates it and one destroys it:",
+          "quote": "The whole stack is defined in Terraform, so one command creates it and one destroys it: ... .github/workflows/terraform.yml | CI: `terraform fmt -check`, `init -backend=false`, `validate` on every push",
           "kind": "practice",
           "first_committed": "2026-11-01"
         },
@@ -551,7 +555,7 @@
           "project": "SECOM Pipeline",
           "source_type": "github_readme",
           "verified_by": "self",
-          "quote": "- **Every pull request runs CI** (GitHub Actions), and `main` only accepts a merge when all three required checks pass: ... - **On every merge to `main`**, the `publish` workflow pushes the producer image to ECR and fails if the",
+          "quote": "- **Every pull request runs CI** (GitHub Actions), and `main` only accepts a merge when all three required checks pass: - **On every merge to `main`**, the `publish` workflow pushes the producer image to ECR and fails if the vulnerability",
           "kind": "application",
           "first_committed": "2026-10-11"
         },
@@ -715,19 +719,6 @@
           "first_committed": "2026-10-11"
         },
         {
-          "tier": 2,
-          "repo": "SECOM_Pipeline",
-          "path": "docs/replay-producer.md",
-          "heading": "Replay producer",
-          "url": "https://github.com/BBSISK/SECOM_Pipeline/blob/2cf08140a37091d1a553355377f9db889f951a4b/docs/replay-producer.md#replay-producer",
-          "project": "SECOM Pipeline",
-          "source_type": "github_readme",
-          "verified_by": "self",
-          "quote": "Code: `secom/producer.py` (standard library only). Container: `producer/Dockerfile`.",
-          "kind": "application",
-          "first_committed": "2026-10-12"
-        },
-        {
           "tier": 1,
           "repo": "wall_inspector",
           "path": "README.md",
@@ -749,9 +740,22 @@
           "project": "Wall Inspector",
           "source_type": "github_readme",
           "verified_by": "self",
-          "quote": "subgraph App_Container[\" 423 Docker Container (Dockerfile)\"]",
+          "quote": "subgraph App_Container[\"🐳 Docker Container (Dockerfile)\"]",
           "kind": "application",
           "first_committed": "2026-09-25"
+        },
+        {
+          "tier": 1,
+          "repo": "SECOM_Pipeline",
+          "path": "docs/replay-producer.md",
+          "heading": "Replay producer",
+          "url": "https://github.com/BBSISK/SECOM_Pipeline/blob/2cf08140a37091d1a553355377f9db889f951a4b/docs/replay-producer.md#replay-producer",
+          "project": "SECOM Pipeline",
+          "source_type": "github_readme",
+          "verified_by": "self",
+          "quote": "Container: `producer/Dockerfile`.",
+          "kind": "application",
+          "first_committed": "2026-10-12"
         },
         {
           "tier": 1,
@@ -971,19 +975,6 @@
           "tier": 4,
           "repo": "ask-barry",
           "path": "README.md",
-          "heading": "Ask Barry > Connect Ask Barry to your AI assistant (hosted MCP, ASK-68)",
-          "url": "https://github.com/BBSISK/ask-barry/blob/2ded33495b4565c913446dd60aa3884119a90161/README.md#connect-ask-barry-to-your-ai-assistant-hosted-mcp-ask-68",
-          "project": "Ask Barry",
-          "source_type": "github_readme",
-          "verified_by": "self",
-          "quote": "**Tested through the SDK client over real HTTP** (`tests/test_mcp_http.py`): the tools and their read-only annotations, structured results, a rate limit hit on the website showing up as an MCP error",
-          "kind": "application",
-          "first_committed": "2026-09-27"
-        },
-        {
-          "tier": 4,
-          "repo": "ask-barry",
-          "path": "README.md",
           "heading": "Ask Barry > Use Ask Barry from an AI assistant (MCP, Stage 7)",
           "url": "https://github.com/BBSISK/ask-barry/blob/2ded33495b4565c913446dd60aa3884119a90161/README.md#use-ask-barry-from-an-ai-assistant-mcp-stage-7",
           "project": "Ask Barry",
@@ -1003,6 +994,19 @@
           "source_type": "github_readme",
           "verified_by": "self",
           "quote": "**Status:** done. Built, tested, and evaluated against the Agent Framework version on the same 10 ads (31 October 2026, [full report](docs/eval/2026-10-31-agent.md)).",
+          "kind": "application",
+          "first_committed": "2026-09-27"
+        },
+        {
+          "tier": 4,
+          "repo": "ask-barry",
+          "path": "README.md",
+          "heading": "Ask Barry > Connect Ask Barry to your AI assistant (hosted MCP, ASK-68)",
+          "url": "https://github.com/BBSISK/ask-barry/blob/2ded33495b4565c913446dd60aa3884119a90161/README.md#connect-ask-barry-to-your-ai-assistant-hosted-mcp-ask-68",
+          "project": "Ask Barry",
+          "source_type": "github_readme",
+          "verified_by": "self",
+          "quote": "**Tested through the SDK client over real HTTP** (`tests/test_mcp_http.py`): the tools and their read-only annotations, structured results, a rate limit hit on the website showing up as an MCP error",
           "kind": "application",
           "first_committed": "2026-09-27"
         },
@@ -1183,7 +1187,7 @@
           "project": "Ask Barry",
           "source_type": "github_readme",
           "verified_by": "self",
-          "quote": "the gpt-4.1-mini judge scored 89% and TypeSafe Jev 87%, each with 1 false support... the LLM judge scored 98% (1 false support) and Jev 100%... Same evaluation on AWS Bedrock... each passed 45 of 47 with every trap question passed.",
+          "quote": "**Judges checked against hand labels** (1 October 2026, 55 claims: 40 from real answers, 15 with one detail deliberately changed): against my blind labels the gpt-4.1-mini judge scored 89% and TypeSafe Jev 87%, each with 1 false support.",
           "kind": "application",
           "first_committed": "2026-09-27"
         },
@@ -1196,7 +1200,7 @@
           "project": "Ask Barry",
           "source_type": "github_readme",
           "verified_by": "self",
-          "quote": "Regression checks failed | 0 | ... Each fix came with a unit test.",
+          "quote": "Regression checks failed | 0 | Passing every check | 44 of 45 | Early versions failed correct answers because of formatting ... Each fix came with a unit test.",
           "kind": "application",
           "first_committed": "2026-09-27"
         },
@@ -1400,7 +1404,8 @@
         "1": [
           "Ask Barry",
           "Housing Pipeline Ireland",
-          "SECOM Pipeline"
+          "SECOM Pipeline",
+          "yule-love-this"
         ],
         "2": [
           "Ask Barry",
@@ -1428,7 +1433,7 @@
           "project": "SECOM Pipeline",
           "source_type": "github_readme",
           "verified_by": "self",
-          "quote": "- **Shift-left security gate on every pull request.** Ruff's Bandit (`S`) rules, pip-audit, a Trivy config scan of the Terraform and Dockerfile, Hadolint, and a Trivy image scan all run inside the required CI checks, so a finding blocks the",
+          "quote": "Shift-left security gate on every pull request. Ruff's Bandit (`S`) rules, pip-audit, a Trivy config scan of the Terraform and Dockerfile, Hadolint, and a Trivy image scan all run inside the required CI checks, so a finding blocks the merge.",
           "kind": "application",
           "first_committed": "2026-10-11"
         },
@@ -1581,7 +1586,7 @@
           "project": "Ask Barry",
           "source_type": "github_readme",
           "verified_by": "self",
-          "quote": "GitHub Actions CI runs on every pull request: the full pytest suite, `terraform fmt -check` and `terraform validate` for the infrastructure code, and the security checks below (dependencies, code, secrets, Terraform policy). Render deploys a commit on `main` only after",
+          "quote": "GitHub Actions CI runs on every pull request: the full pytest suite, `terraform fmt -check` and `terraform validate` for the infrastructure code, and the security checks below (dependencies, code, secrets, Terraform policy).",
           "kind": "application",
           "first_committed": "2026-09-27"
         },
@@ -1672,7 +1677,7 @@
           "project": "SECOM Pipeline",
           "source_type": "github_readme",
           "verified_by": "self",
-          "quote": "A branch ruleset (`protect-main`) applies to everyone, including the owner. Nobody can push straight to `main`, force-push over its history, or delete it. Every change arrives through a pull request. CI checks required before merge. `lint-and-test`, `terraform` and `producer-image` are",
+          "quote": "A branch ruleset (`protect-main`) applies to everyone, including the owner. Nobody can push straight to `main`, force-push over its history, or delete it. Every change arrives through a pull request. One branch and pull request per Jira story, merged with",
           "kind": "application",
           "first_committed": "2026-10-11"
         }
@@ -1779,6 +1784,19 @@
         },
         {
           "tier": 2,
+          "repo": "leetcode-java",
+          "path": "README.md",
+          "heading": "leetcode-java > Solved",
+          "url": "https://github.com/BBSISK/leetcode-java/blob/f2ba974e60594e4ec13aafb75871cbe0ec16b219/README.md#solved",
+          "project": "LeetCode in Java",
+          "source_type": "github_readme",
+          "verified_by": "self",
+          "quote": "| Solution | Time | Space | |---|---|---|---|---|---| | 1 | [Two Sum](https://leetcode.com/problems/two-sum/) | Easy | Arrays & Hashing | [TwoSum.java](src/main/java/neetcode/arrayshashing/TwoSum.java) | O(n) | O(n) |",
+          "kind": "practice",
+          "first_committed": "2026-10-11"
+        },
+        {
+          "tier": 2,
           "repo": "CS627_Advanced_OOP_Java",
           "path": "CS627B_Lab3_Encapsulation/README.md",
           "heading": "",
@@ -1800,19 +1818,6 @@
           "source_type": "github_readme",
           "verified_by": "self",
           "quote": "Requires Java 17+ and Maven.",
-          "kind": "practice",
-          "first_committed": "2026-10-11"
-        },
-        {
-          "tier": 1,
-          "repo": "leetcode-java",
-          "path": "README.md",
-          "heading": "leetcode-java > Solved",
-          "url": "https://github.com/BBSISK/leetcode-java/blob/f2ba974e60594e4ec13aafb75871cbe0ec16b219/README.md#solved",
-          "project": "LeetCode in Java",
-          "source_type": "github_readme",
-          "verified_by": "self",
-          "quote": "| [Two Sum](https://leetcode.com/problems/two-sum/) | Easy | Arrays & Hashing | [TwoSum.java](src/main/java/neetcode/arrayshashing/TwoSum.java) | O(n) | O(n) |",
           "kind": "practice",
           "first_committed": "2026-10-11"
         },
@@ -1866,6 +1871,7 @@
           "In My Time",
           "React challenges",
           "agent-quest-java",
+          "coin-dash",
           "stove-inversion"
         ],
         "2": [
@@ -1882,7 +1888,7 @@
           "project": "React challenges",
           "source_type": "github_readme",
           "verified_by": "self",
-          "quote": "Tests come first. Each challenge comes with a Vitest + React Testing Library test file, and I work until it passes. GitHub Actions runs the type-checker and the full test suite on every push.",
+          "quote": "Tests come first. Each challenge comes with a Vitest + React Testing Library test file, and I work until it passes.",
           "kind": "practice",
           "first_committed": "2026-10-11"
         },
@@ -1901,19 +1907,6 @@
         },
         {
           "tier": 1,
-          "repo": "agent-quest-java",
-          "path": "web/README.md",
-          "heading": "React + TypeScript + Vite",
-          "url": "https://github.com/BBSISK/agent-quest-java/blob/37ec3dc67c047d51dc22f329e7cc971a95b21b0d/web/README.md#react--typescript--vite",
-          "project": "agent-quest-java",
-          "source_type": "github_readme",
-          "verified_by": "self",
-          "quote": "This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.",
-          "kind": "practice",
-          "first_committed": "2026-11-14"
-        },
-        {
-          "tier": 1,
           "repo": "stove-inversion",
           "path": "README.md",
           "heading": "The 7:00 PM \"Stove Inversion\" (EPA Ireland Real-Time Air Quality) > 🛠️ Architecture & Tech Stack",
@@ -1924,6 +1917,19 @@
           "quote": "- **Frontend:** React 19, TypeScript, Tailwind CSS v4, Lucide Icons.",
           "kind": "practice",
           "first_committed": "2026-11-11"
+        },
+        {
+          "tier": 1,
+          "repo": "agent-quest-java",
+          "path": "web/README.md",
+          "heading": "React + TypeScript + Vite",
+          "url": "https://github.com/BBSISK/agent-quest-java/blob/37ec3dc67c047d51dc22f329e7cc971a95b21b0d/web/README.md#react--typescript--vite",
+          "project": "agent-quest-java",
+          "source_type": "github_readme",
+          "verified_by": "self",
+          "quote": "This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.",
+          "kind": "practice",
+          "first_committed": "2026-11-14"
         },
         {
           "tier": 1,
@@ -1940,19 +1946,6 @@
         },
         {
           "tier": 1,
-          "repo": "react-challenges",
-          "path": "README.md",
-          "heading": "React Challenges > Run it",
-          "url": "https://github.com/BBSISK/react-challenges/blob/16347c72e7b6046d4deaee3a5f6db66f0dfc63d0/README.md#run-it",
-          "project": "React challenges",
-          "source_type": "github_readme",
-          "verified_by": "self",
-          "quote": "npm run dev # playground in the browser",
-          "kind": "practice",
-          "first_committed": "2026-10-11"
-        },
-        {
-          "tier": 1,
           "repo": "inmytime-showcase",
           "path": "README.md",
           "heading": "🌸 In My Time > StoryCatcher: recorded family interviews",
@@ -1963,6 +1956,19 @@
           "quote": "A second module lets family members record interviews with relatives in the browser",
           "kind": "application",
           "first_committed": "2026-09-25"
+        },
+        {
+          "tier": 1,
+          "repo": "coin-dash",
+          "path": "README.md",
+          "heading": "React + TypeScript + Vite",
+          "url": "https://github.com/BBSISK/coin-dash/blob/7cbd9a066997c4457e784de8d77bbc02ce103009/README.md#react--typescript--vite",
+          "project": "coin-dash",
+          "source_type": "github_readme",
+          "verified_by": "self",
+          "quote": "This template provides a minimal setup to get React working in Vite with HMR and some Oxlint rules.",
+          "kind": "practice",
+          "first_committed": "2026-12-10"
         },
         {
           "tier": 1,
@@ -2078,6 +2084,19 @@
         {
           "tier": 1,
           "repo": "SECOM_Pipeline",
+          "path": "README.md",
+          "heading": "SECOM Semiconductor Pipeline > Way of working > Sprint log",
+          "url": "https://github.com/BBSISK/SECOM_Pipeline/blob/df3999c92d652a213ef60392373e6a2bb2fd9db6/README.md#sprint-log",
+          "project": "SECOM Pipeline",
+          "source_type": "github_readme",
+          "verified_by": "self",
+          "quote": "records stream live from the producer on Fargate through Kinesis into a Lambda that validates them and lands raw data in S3",
+          "kind": "application",
+          "first_committed": "2026-10-11"
+        },
+        {
+          "tier": 1,
+          "repo": "SECOM_Pipeline",
           "path": "docs/replay-producer.md",
           "heading": "Replay producer",
           "url": "https://github.com/BBSISK/SECOM_Pipeline/blob/2cf08140a37091d1a553355377f9db889f951a4b/docs/replay-producer.md#replay-producer",
@@ -2098,19 +2117,6 @@
           "source_type": "github_readme",
           "verified_by": "self",
           "quote": "The replay producer sends one record per production run to Kinesis. A Lambda processor reads the stream in batches, writes every record to the S3 raw zone, validates it against the record contract, stores clean runs and rejects in PostgreSQL,",
-          "kind": "application",
-          "first_committed": "2026-10-11"
-        },
-        {
-          "tier": 1,
-          "repo": "SECOM_Pipeline",
-          "path": "README.md",
-          "heading": "SECOM Semiconductor Pipeline > Way of working > Sprint log",
-          "url": "https://github.com/BBSISK/SECOM_Pipeline/blob/df3999c92d652a213ef60392373e6a2bb2fd9db6/README.md#sprint-log",
-          "project": "SECOM Pipeline",
-          "source_type": "github_readme",
-          "verified_by": "self",
-          "quote": "records stream live from the producer on Fargate through Kinesis into a Lambda that validates them and lands raw data in S3",
           "kind": "application",
           "first_committed": "2026-10-11"
         }
