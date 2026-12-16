@@ -1,5 +1,5 @@
 {
-  "generated_at": "2026-12-15T23:21:58Z",
+  "generated_at": "2026-12-16T14:32:51Z",
   "cards": [
     {
       "card": "problem-solving",
@@ -12,7 +12,7 @@
         {
           "id": "problem-solving:a59c87e1e3",
           "title": "Debugging nightly refresh failures",
-          "summary": "Barry identified root causes of nightly refresh failures using logs and error emails, reproduced failures with unit tests, and verified fixes with manual and automated tests.",
+          "summary": "Barry identified root causes from logs and emails, reproduced failures with unit tests, verified fixes by reproducing merge race and manual refresh, and learned to test batch sizes and implement safety checks.",
           "repo": "ask-barry",
           "path": "README.md",
           "heading": "Ask Barry > Incident review: nightly refresh failures (11-12 October 2026)",
@@ -20,13 +20,13 @@
           "project": "Ask Barry",
           "source_type": "github_readme",
           "verified_by": "self",
-          "quote": "GitHub emailed each failed run, and the step logs named the failing step and the error. Run #31 had no error message, so the clue was where the log stopped: repos are fetched in alphabetical order... Each failure has a",
+          "quote": "GitHub emailed each failed run, and the step logs named the failing step and the error. Run #31 had no error message, so the clue was where the log stopped: repos are fetched in alphabetical order, which pointed to the",
           "approved": false
         },
         {
           "id": "problem-solving:baa3f3f305",
           "title": "Fixed empty assistant reply bug",
-          "summary": "Barry identified a bug where an empty assistant reply caused Bedrock to reject the next request. He fixed it by modifying Agent.ask to use a placeholder message, ensuring user/assistant turns alternated. He wrote a test that initially failed and then passed.",
+          "summary": "Barry identified a bug where an empty assistant reply caused request rejection and fixed it by modifying Agent.ask to use a placeholder message, ensuring alternating user/assistant turns; he wrote a test that initially failed then passed.",
           "repo": "agent-quest-java",
           "path": "README.md",
           "heading": "Agent Quest (Java) > Build log > Step 5: measuring two models (done)",
@@ -40,7 +40,7 @@
         {
           "id": "problem-solving:f96e1104e0",
           "title": "Fixing a failing scheduled job",
-          "summary": "Barry diagnosed a failing 6-hourly digest job caused by a blank setting overriding shared configuration and bad mail server credentials, then fixed the configuration, improved error reporting, and removed a credential exposure risk.",
+          "summary": "Barry diagnosed a failing 6-hourly digest job by tracing logs, fixed configuration errors, improved error reporting, and removed a credential-exposing debug aid, then documented the lessons.",
           "repo": "inmytime-showcase",
           "path": "README.md",
           "heading": "🌸 In My Time > Problems I solved along the way",
@@ -48,7 +48,7 @@
           "project": "In My Time",
           "source_type": "github_readme",
           "verified_by": "self",
-          "quote": "A new 6-hourly digest job died first with a database error that turned out to be a silent fallback to an empty local database... Once fixed, the email step failed with \"connection closed\", which hid the mail server's real answer",
+          "quote": "A new 6-hourly digest job died first with a database error... I traced each layer from the logs, fixed the configuration, made the code fail loudly with a clear message and report which step broke, and removed a debugging aid",
           "approved": false
         },
         {
@@ -68,7 +68,7 @@
         {
           "id": "problem-solving:b33ac62196",
           "title": "Fixed security issues found by gate",
-          "summary": "Barry identified three security issues during the first run of new checks and fixed two by updating package versions and restricting S3 permissions; one issue was accepted without fix.",
+          "summary": "Barry identified three security issues using new checks and fixed two by updating package versions and restricting AWS permissions; one issue was accepted without fix.",
           "repo": "SECOM_Pipeline",
           "path": "docs/security.md",
           "heading": "Security design > Shift-left security gate (SECOM-19) > What the gate found when it was switched on",
@@ -82,7 +82,7 @@
         {
           "id": "problem-solving:b6004f4bab",
           "title": "Debugged nightly refresh failures",
-          "summary": "Barry identified root causes of nightly build failures, corrected code indentation errors, updated test coverage, and adjusted retrieval checks to accommodate document changes, restoring successful nightly runs.",
+          "summary": "Barry identified causes of nightly build failures, corrected code indentation, updated test coverage, and adjusted retrieval checks to accommodate document changes, restoring successful nightly runs.",
           "repo": "ask-barry",
           "path": "README.md",
           "heading": "Ask Barry > Incident review: nightly refresh failures (11-12 October 2026) > Follow-up: 13-15 October 2026",
@@ -104,27 +104,13 @@
           "project": "Ask Barry",
           "source_type": "github_readme",
           "verified_by": "self",
-          "quote": "Below 0.85 means something systemic... The run fails and GitHub emails me. Between 0.85 and 0.95 is almost always the docs drifting under the test set... Each warning includes the likely fix... updating the test set takes minutes.",
-          "approved": false
-        },
-        {
-          "id": "problem-solving:3bfb002f5c",
-          "title": "Improving solutions with commit history",
-          "summary": "Barry wrote every solution himself, used Claude as a coach for hints and reviews, and documented improvements from brute force to hash map in commit history.",
-          "repo": "leetcode-java",
-          "path": "README.md",
-          "heading": "leetcode-java > How I work",
-          "url": "https://github.com/BBSISK/leetcode-java/blob/f2ba974e60594e4ec13aafb75871cbe0ec16b219/README.md#how-i-work",
-          "project": "LeetCode in Java",
-          "source_type": "github_readme",
-          "verified_by": "self",
-          "quote": "When I improve a solution (for example from brute force to a hash map), the commit history shows both versions.",
+          "quote": "Below 0.85 means something systemic... The run fails and GitHub emails me. Between 0.85 and 0.95 is almost always the docs drifting... The run carries on, and a warning... updating the test set takes minutes.",
           "approved": false
         },
         {
           "id": "problem-solving:d01d06712f",
-          "title": "Problem solving and root cause example",
-          "summary": "Barry traced a scheduling bug to its root cause, rebuilt it, measured search regression, compared three fixes, and shipped the simplest one.",
+          "title": "Problem solving and root cause",
+          "summary": "Barry applied Model-Based Problem Solving techniques to trace a scheduling bug to its root cause, rebuilt it, measured search regression, compared three fixes, and shipped the simplest.",
           "repo": "BBSISK",
           "path": "manufacturing-to-software.md",
           "heading": "From fab to pipeline: manufacturing disciplines mapped to software delivery > The mapping",
@@ -133,6 +119,20 @@
           "source_type": "github_readme",
           "verified_by": "self",
           "quote": "Scheduling bug traced to its root cause and rebuilt; search regression measured, three fixes compared, simplest shipped",
+          "approved": false
+        },
+        {
+          "id": "problem-solving:3bfb002f5c",
+          "title": "Improved solution approach",
+          "summary": "Barry improved a solution from brute force to a hash map, documenting both versions in commit history.",
+          "repo": "leetcode-java",
+          "path": "README.md",
+          "heading": "leetcode-java > How I work",
+          "url": "https://github.com/BBSISK/leetcode-java/blob/f2ba974e60594e4ec13aafb75871cbe0ec16b219/README.md#how-i-work",
+          "project": "LeetCode in Java",
+          "source_type": "github_readme",
+          "verified_by": "self",
+          "quote": "When I improve a solution (for example from brute force to a hash map), the commit history shows both versions.",
           "approved": false
         },
         {
@@ -175,7 +175,7 @@
         {
           "id": "security-mindset:2d290c5b90",
           "title": "Privacy and Security Design",
-          "summary": "Barry implemented sender-only accounts, randomized card links, metadata-stripped photos, strict CSP, CSRF protection, rate limits, and user data controls to enhance privacy and security.",
+          "summary": "Barry implemented sender-only accounts, randomized card links with strict access controls, server-side photo re-encoding removing metadata, strict CSP and CSRF protections, and user data download and deletion features.",
           "repo": "yule-love-this",
           "path": "README.md",
           "heading": "Yule Love This > Privacy and security design",
@@ -189,7 +189,7 @@
         {
           "id": "security-mindset:5a65144910",
           "title": "Fixing silent alert failures",
-          "summary": "Barry identified WhatsApp's 24-hour session rule caused silent alert failures and added an automatic fallback to a pre-approved template message with tests for both paths.",
+          "summary": "Barry identified WhatsApp's 24-hour session rule causing silent alert failures and added an automatic fallback to a pre-approved template message with tests for both paths.",
           "repo": "inmytime-showcase",
           "path": "README.md",
           "heading": "🌸 In My Time > Problems I solved along the way",
@@ -203,7 +203,7 @@
         {
           "id": "security-mindset:7848f34d39",
           "title": "Privacy by design in WhatsApp",
-          "summary": "Barry designed WhatsApp's server to relay answers without storing message text or transcriptions, keeping only minimal metadata and avoiding collection of special-category personal data.",
+          "summary": "Barry designed WhatsApp's server to relay answers without storing message text or transcriptions, ensuring no sensitive data was kept and only minimal metadata was recorded.",
           "repo": "inmytime-showcase",
           "path": "README.md",
           "heading": "🌸 In My Time > Privacy by design: the \"shallow room\"",
@@ -231,7 +231,7 @@
         {
           "id": "security-mindset:fc1cac45d6",
           "title": "Privacy by design in app",
-          "summary": "Barry designed the app to minimize data collection, host in the EU, avoid tracking, support user rights, enforce data retention, and provide transparency, following GDPR and children's data protection guidelines.",
+          "summary": "Barry designed the app to minimize data collection, host data in the EU, avoid tracking, support user rights, enforce data retention policies, and provide transparency, following GDPR and children's data guidelines.",
           "repo": "taxi-mum-dad",
           "path": "README.md",
           "heading": "🚕 Taxi of Mum & Dad > Privacy by design (GDPR)",
@@ -245,7 +245,7 @@
         {
           "id": "security-mindset:05693a1ea9",
           "title": "Designing for end-of-life privacy",
-          "summary": "Barry designed a system that never assumes user death, pausing and sending a check-in only to the custodian, starting closure only after family confirmation.",
+          "summary": "Barry designed a system that never assumes user death, pausing and sending a check-in only to the custodian, with closing steps starting after family confirmation.",
           "repo": "inmytime-showcase",
           "path": "README.md",
           "heading": "🌸 In My Time > Privacy by design: the \"shallow room\" > Designing for the end of life",
@@ -259,7 +259,7 @@
         {
           "id": "security-mindset:677b1c5bd0",
           "title": "Implementing Least Privilege Access",
-          "summary": "Barry configured identities and roles in code with least privilege, disabled API keys, and used Azure Entra ID for authentication, ensuring secrets were environment variables and limiting secret exposure.",
+          "summary": "Barry configured identities with least privilege roles in code, disabled API keys, and used Microsoft Entra ID for authentication, ensuring secrets were environment variables and limiting secret exposure.",
           "repo": "ask-barry",
           "path": "README.md",
           "heading": "Ask Barry > Security",
@@ -267,13 +267,13 @@
           "project": "Ask Barry",
           "source_type": "github_readme",
           "verified_by": "self",
-          "quote": "Least privilege, as code: the identities and roles live in `infra/identity.tf`, and tests fail if any identity gets a broad role such as Owner or Contributor.",
+          "quote": "API key access is switched off on both Azure resources, so a leaked key would be useless. Everything signs in with Microsoft Entra ID (`DefaultAzureCredential`, see `app/azure_auth.py`), and Azure role assignments decide what each identity may do",
           "approved": false
         },
         {
           "id": "security-mindset:132128bbe4",
           "title": "Shift-left security gate in CI",
-          "summary": "Barry implemented security checks on every pull request in CI, blocking merges on findings to fix problems before reaching main or AWS.",
+          "summary": "Barry implemented security checks on every pull request in CI, blocking merges with findings to fix problems before reaching main or AWS.",
           "repo": "SECOM_Pipeline",
           "path": "docs/security.md",
           "heading": "Security design > Shift-left security gate (SECOM-19)",
@@ -322,7 +322,7 @@
         {
           "id": "data-manipulation:2fb7e15790",
           "title": "Data pipeline for Irish housing data",
-          "summary": "Barry built a data pipeline joining three public Irish datasets, landing raw files unchanged with hashes and row counts, documenting quality issues, and creating a dashboard. He identified and corrected a flawed metric.",
+          "summary": "Barry built a data pipeline joining three public Irish sources, landing raw files unchanged with hashes and row counts, documenting quality issues, and creating a dashboard. He identified and corrected a flawed metric.",
           "repo": "BBSISK",
           "path": "README.md",
           "heading": "🛠️ Featured projects",
@@ -336,7 +336,7 @@
         {
           "id": "data-manipulation:2f00495be8",
           "title": "Automated Data Rebuild Process",
-          "summary": "Barry configured the data pipeline to automatically rebuild data from cached sources when pipeline or review changes were pushed, with weekly source refreshes and incremental fetching for certain datasets.",
+          "summary": "Barry configured the data pipeline to automatically rebuild data from cached sources when pipeline changes occur, with weekly or manual source refreshes, optimizing data fetching to avoid redundant downloads.",
           "repo": "where-am-i",
           "path": "pipeline/README.md",
           "heading": "Data pipeline (offline) > When data is rebuilt",
@@ -344,13 +344,13 @@
           "project": "where-am-i",
           "source_type": "github_readme",
           "verified_by": "self",
-          "quote": "pushing them triggers \"Build area data\" automatically; it rebuilds from the cached source downloads (about 1-2 minutes).",
+          "quote": "pushing them triggers \"Build area data\" automatically; it rebuilds from the cached source downloads (about 1-2 minutes). Source refresh: weekly (Monday 02:17 UTC, everything), or by hand from the Actions tab with `refresh` = `all` or source names. `fetch_all.py` decides",
           "approved": false
         },
         {
           "id": "data-manipulation:ca4940cd5e",
           "title": "Data flow and processing pipeline",
-          "summary": "Barry implemented a data pipeline where a Lambda processor reads Kinesis stream batches, writes records to S3, validates them, stores clean and rejected runs in PostgreSQL, computes health signals, and handles failures via an SQS dead-letter queue.",
+          "summary": "Barry implemented a data pipeline where a Lambda processor reads Kinesis stream batches, writes records to S3, validates them, stores clean and rejected runs in PostgreSQL, computes SPC signals, and handles failures with an SQS dead-letter queue.",
           "repo": "SECOM_Pipeline",
           "path": "README.md",
           "heading": "SECOM Semiconductor Pipeline > Architecture",
@@ -364,7 +364,7 @@
         {
           "id": "data-manipulation:d51920d943",
           "title": "Analyzed sensor data shifts",
-          "summary": "Barry analyzed weekly sensor mean shifts from the whole-period mean in standard deviations to identify settling behavior and outliers in sensor data during the baseline window.",
+          "summary": "Barry analyzed weekly sensor mean shifts from the whole-period mean in standard deviations to identify settling periods and outlier sensors, noting sensor behavior changes before fail rate drops.",
           "repo": "SECOM_Pipeline",
           "path": "docs/analysis/baseline.md",
           "heading": "SPC Phase I: the baseline window (SECOM-29) > Why this window",
@@ -385,7 +385,7 @@
         {
           "id": "written-communication:fea8ef5d6b",
           "title": "Written design documents",
-          "summary": "Barry wrote detailed design documents covering data model, API, key distribution, and trade-offs before coding each product.",
+          "summary": "Barry wrote detailed design documents for each product, including data models, APIs, and architecture notes, to guide development and maintain consistency.",
           "repo": "inmytime-showcase",
           "path": "README.md",
           "heading": "🌸 In My Time > Technical highlights > Process and documentation",
@@ -393,7 +393,7 @@
           "project": "In My Time",
           "source_type": "github_readme",
           "verified_by": "self",
-          "quote": "Each product has a written design document (the StoryCatcher one runs to roughly 3,000 lines) covering the data model, API surface, key distribution, open questions and trade-offs",
+          "quote": "Each product has a written design document (the StoryCatcher one runs to roughly 3,000 lines) covering the data model, API surface, key distribution, open questions and trade-offs, plus a shared-architecture note that keeps sibling products consistent.",
           "approved": false
         },
         {
@@ -413,7 +413,7 @@
         {
           "id": "written-communication:e77236ab45",
           "title": "Organized and Commented Code Delivery",
-          "summary": "Barry delivered the project code as a single ZIP file on Moodle, organized source files clearly, added doc comments on exported components and functions, and provided supporting documentation in a docs folder.",
+          "summary": "Barry delivered the project code as a single ZIP file on Moodle, organized the source code clearly, added documentation comments on exported components and functions, and provided supporting documents in a docs folder.",
           "repo": "CS385_Mobile_App",
           "path": "BRIEF-COMPLIANCE.md",
           "heading": "MintedMU: how we meet the CS385 project brief > 5. Delivery of project code (5%)",
@@ -421,7 +421,7 @@
           "project": "CS385_Mobile_App",
           "source_type": "github_readme",
           "verified_by": "self",
-          "quote": "One ZIP on Moodle, with all source code and without node_modules. Our GitHub repository is https://github.com/BBSISK/CS385_Mobile_App. Well organised. ... Commented. Our Definition of Done asks for a doc comment on every exported component, hook and function, and \"why\" comments on",
+          "quote": "One ZIP on Moodle, with all source code and without `node_modules`. Our GitHub repository is https://github.com/BBSISK/CS385_Mobile_App. Well organised. ... Commented. Our Definition of Done asks for a doc comment on every exported component, hook and function, and \"why\" comments on",
           "approved": false
         }
       ]
@@ -447,8 +447,8 @@
         },
         {
           "id": "teaching-mentoring:fa7966fadc",
-          "title": "Teaching and mentoring in maths",
-          "summary": "Taught maths to Junior Cycle and Leaving Certificate students, supported small-group teaching, and completed a programme to increase Higher Level maths uptake.",
+          "title": "Teaching and mentoring maths students",
+          "summary": "Taught maths to Junior Cycle and Leaving Certificate students, supported small-group resource teaching, and completed a programme to increase Higher Level maths uptake.",
           "repo": "BBSISK",
           "path": "career.md",
           "heading": "Career history > Post-primary maths teacher, Pobalscoil Iosolde, Palmerstown, Dublin (October 2024 – August 2026)",
@@ -458,20 +458,6 @@
           "verified_by": "self",
           "quote": "Taught maths to Junior Cycle and Leaving Certificate students, and supported small-group resource maths teaching. Completed the Trinity Access IMPACT Maths programme, which aims to increase the number of students taking Higher Level Junior Cycle maths",
           "approved": true
-        },
-        {
-          "id": "teaching-mentoring:d3f043e053",
-          "title": "Teaching inheritance and composition",
-          "summary": "Barry demonstrated teaching inheritance and composition by creating classes Staff, Teacher, Principle, and Course, showing their relationships and explaining object interactions in a school system.",
-          "repo": "CS627_Advanced_OOP_Java",
-          "path": "CS627B_Lab4_Inheritance/README.md",
-          "heading": "",
-          "url": "https://github.com/BBSISK/CS627_Advanced_OOP_Java/blob/7915038f298d11a5dc37b85e79cec60901e89d2b/CS627B_Lab4_Inheritance/README.md",
-          "project": "CS627 Java labs",
-          "source_type": "github_readme",
-          "verified_by": "self",
-          "quote": "Principle object stores an array of teachers. Create course object with a teacher object. Create a student object with a course object.",
-          "approved": false
         }
       ]
     },
@@ -483,7 +469,7 @@
         {
           "id": "leadership:e9fd13724a",
           "title": "Led Engineering and Training Teams",
-          "summary": "Led engineering and technician teams, designed structured technical training, and built a pipeline of technicians and engineers.",
+          "summary": "Barry led engineering and technician teams, designed structured technical training, and built a pipeline of technicians and engineers.",
           "repo": "BBSISK",
           "path": "manufacturing-to-software.md",
           "heading": "From fab to pipeline: manufacturing disciplines mapped to software delivery > The mapping",
@@ -496,8 +482,8 @@
         },
         {
           "id": "leadership:5299616047",
-          "title": "Led 7nm Start-up Qualification",
-          "summary": "Barry managed multiple teams and led the 7nm equipment qualification programme, applying Lean methods and strategic planning to improve safety, quality, output, and cost in a high-volume manufacturing environment.",
+          "title": "Led 7nm Start-up and CMP Teams",
+          "summary": "Barry managed multiple teams and led the 7nm equipment qualification programme, applying Lean methods and strategic planning to improve manufacturing safety, quality, output, and cost.",
           "repo": "BBSISK",
           "path": "career.md",
           "heading": "Career history > Intel Ireland, Leixlip (October 1994 – October 2024) > CMP (Chemical Mechanical Polish) Area Manager (7/14nm) and lead, 7nm start-up equipment qualification programme (August 2019 – October 2024)",
@@ -505,7 +491,7 @@
           "project": "Profile",
           "source_type": "github_readme",
           "verified_by": "self",
-          "quote": "Managed several engineering and technician teams across four shifts in a high-volume CMP operation... Led the equipment qualification programme for the start-up of 7nm manufacturing in Ireland... Applied Lean methods, including Kaizen waste reduction and value stream mapping... Led strategic",
+          "quote": "Managed several engineering and technician teams across four shifts in a high-volume CMP operation... Led the equipment qualification programme for the start-up of 7nm manufacturing in Ireland... Applied Lean methods... Led strategic planning to meet production ramp commitments",
           "approved": true
         },
         {
@@ -525,7 +511,7 @@
         {
           "id": "leadership:d362007369",
           "title": "Leadership in Equipment Qualification",
-          "summary": "Barry led the 7nm start-up equipment qualification programme, implementing release validation, acceptance tests, and staging before production to ensure readiness and stability.",
+          "summary": "Barry led the 7nm start-up equipment qualification programme, implementing release validation, acceptance tests, and staging before production to ensure readiness.",
           "repo": "BBSISK",
           "path": "manufacturing-to-software.md",
           "heading": "From fab to pipeline: manufacturing disciplines mapped to software delivery > The mapping",
@@ -567,7 +553,7 @@
         {
           "id": "leadership:d01d06712f",
           "title": "Leadership in Strategic Planning",
-          "summary": "Barry led factory-wide planning for the 7nm production ramp, translating objectives into SMART MBOs for every team member and achieved PMP certification in 2019.",
+          "summary": "Led factory-wide planning for 7nm production ramp, translated objectives into SMART MBOs for team members, and applied PMP certification.",
           "repo": "BBSISK",
           "path": "manufacturing-to-software.md",
           "heading": "From fab to pipeline: manufacturing disciplines mapped to software delivery > The mapping",
@@ -580,8 +566,8 @@
         },
         {
           "id": "leadership:9edbd02b52",
-          "title": "Led Factory-wide Fault Detection",
-          "summary": "Barry led a factory-wide programme for real-time fault detection on machine sensor data, managing deployment and adoption across engineering teams, improving yield through variation reduction and fault classification.",
+          "title": "Led Factory-wide Fault Detection Program",
+          "summary": "Barry led a factory-wide program for real-time fault detection on machine sensor data, managing deployment and adoption across engineering teams, improving yield through variation reduction, and implementing automated incident response.",
           "repo": "BBSISK",
           "path": "manufacturing-to-software.md",
           "heading": "From fab to pipeline: manufacturing disciplines mapped to software delivery > Real-time fault detection at factory scale",
@@ -595,7 +581,7 @@
         {
           "id": "leadership:b8855f4408",
           "title": "Led CS385 Project Team",
-          "summary": "Barry Sisk led the CS385 project as Lead and Scrum Master, organizing one-week sprints with planning, stand-ups, and reviews, ensuring all code changes were peer-reviewed via pull requests.",
+          "summary": "Barry Sisk led the CS385 project team as Lead and Scrum Master, organizing one-week sprints with planning, stand-ups, and reviews, and ensuring all code changes were peer-reviewed via pull requests.",
           "repo": "CS385_Mobile_App",
           "path": "BRIEF-COMPLIANCE.md",
           "heading": "MintedMU: how we meet the CS385 project brief > 6. Project engagement (10%)",
@@ -603,7 +589,7 @@
           "project": "CS385_Mobile_App",
           "source_type": "github_readme",
           "verified_by": "self",
-          "quote": "Barry Sisk | Lead / Scrum Master ... We worked in one-week sprints with planning, stand-ups and a review each week.",
+          "quote": "Barry Sisk | Lead / Scrum Master ... `main` is protected, so every change went through a pull request reviewed and approved by a teammate. We worked in one-week sprints with planning, stand-ups and a review each week.",
           "approved": false
         }
       ]
@@ -615,8 +601,8 @@
       "candidates": [
         {
           "id": "teamwork:a04e8657ea",
-          "title": "Team Collaboration in Lab Project",
-          "summary": "Barry and a teammate brainstormed to resolve challenges, coded aligned copies in different environments, uploaded matched copies to Gitlab, and Barry helped troubleshoot errors in BBS code.",
+          "title": "Team Collaboration in Car Dealership Project",
+          "summary": "Barry and AB brainstormed challenges, coded aligned copies in CLI and VSCode, uploaded matched versions to GitLab, and AB helped troubleshoot errors in Barry's code.",
           "repo": "CS627_Advanced_OOP_Java",
           "path": "CS627B_Lab2_AB_BS/Readme.md",
           "heading": "Programming Module Repository > Class Summary",
@@ -629,8 +615,8 @@
         },
         {
           "id": "teamwork:130d675786",
-          "title": "Lead and Scrum Master on Team Project",
-          "summary": "Barry led a team of four on a swap marketplace app, running one-week sprints in Jira, enforcing server rules, and implementing quality gates including tests and CI.",
+          "title": "Lead and Scrum Master in Team Project",
+          "summary": "Barry led a team of four in a mobile app project using one-week sprints in Jira, enforcing server rules and quality gates, resulting in a tested and deployed swap marketplace app.",
           "repo": "BBSISK",
           "path": "README.md",
           "heading": "🛠️ Featured projects",
@@ -679,7 +665,7 @@
         {
           "id": "change-control-discipline:d362007369",
           "title": "Change control in software delivery",
-          "summary": "Barry implemented code review, pull requests, risk-based approvals, staged rollouts, and post-release monitoring with rollback to ensure every change was reviewed and tested before merge and deployment.",
+          "summary": "Barry implemented code review, risk-based approvals, staged rollouts, and post-release monitoring with rollback to ensure every change was reviewed and tested before deployment.",
           "repo": "BBSISK",
           "path": "manufacturing-to-software.md",
           "heading": "From fab to pipeline: manufacturing disciplines mapped to software delivery > The mapping",
@@ -706,8 +692,8 @@
         },
         {
           "id": "change-control-discipline:33eaf7408f",
-          "title": "Controlled change process",
-          "summary": "Barry implemented a strict change control process using Jira stories, GitHub branches and pull requests, CI checks, and Terraform planning to ensure all changes were traceable, tested, and controlled before deployment.",
+          "title": "Controlled change process since Sprint 1",
+          "summary": "Since Sprint 1, Barry enforced a controlled change process using Jira stories, GitHub branches and pull requests, CI checks, and Terraform plans, ensuring no failing changes reached production.",
           "repo": "ask-barry",
           "path": "README.md",
           "heading": "Ask Barry > How changes are made",
@@ -715,27 +701,13 @@
           "project": "Ask Barry",
           "source_type": "github_readme",
           "verified_by": "self",
-          "quote": "Since Sprint 1 (October 2026), every change follows the same controlled path from a Jira story to production: One story per change... A branch and a pull request, enforced by GitHub... Checks before merge... Checks before deploy... Infrastructure changes are",
-          "approved": false
-        },
-        {
-          "id": "change-control-discipline:eced1e62f4",
-          "title": "Handling sensor drift in control limits",
-          "summary": "Barry identified sensors with alarm rates exceeding targets due to drift, flagged them, and noted these sensors require special treatment beyond initial control limits.",
-          "repo": "SECOM_Pipeline",
-          "path": "docs/analysis/control-limits.md",
-          "heading": "SPC Phase I: control limits (SECOM-30) > How well the chosen limits fit",
-          "url": "https://github.com/BBSISK/SECOM_Pipeline/blob/c2172a6e06ae65b16e83569bf34c7ec4312919cb/docs/analysis/control-limits.md#how-well-the-chosen-limits-fit",
-          "project": "SECOM Pipeline",
-          "source_type": "github_readme",
-          "verified_by": "self",
-          "quote": "The drifting example, `s129`, shows why that flag matters: it steps down to a new level around 19 Sep, inside the baseline, so for this sensor the \"in-control\" period is not in control and its limits are stretched to cover",
+          "quote": "Since Sprint 1 (October 2026), every change follows the same controlled path from a Jira story to production: ... a pull request is required, the CI checks must pass before merging ... Render deploys a commit on `main` only after",
           "approved": false
         },
         {
           "id": "change-control-discipline:7e7cfb0bb6",
           "title": "AWS Budget Caps Monthly Spend",
-          "summary": "Barry set an AWS Budget to cap account spending at $20 monthly, with alerts at 50%, 80%, and 100% usage and forecasted overruns, and destroyed runtime stacks after demos to control costs.",
+          "summary": "Barry set an AWS Budget to cap account spend at $20 monthly, with alerts at 50%, 80%, and 100% usage and forecasted overruns, and destroyed runtime stacks after demos to control costs.",
           "repo": "SECOM_Pipeline",
           "path": "docs/teardown.md",
           "heading": "Cost controls and teardown > The budget",
@@ -748,8 +720,8 @@
         },
         {
           "id": "change-control-discipline:93a930b5de",
-          "title": "Protected main branch workflow",
-          "summary": "Barry enforced a protected main branch where changes came only through pull requests with required CI checks passing before merge, using one branch per Jira story and squash merging.",
+          "title": "Branch and PR Discipline",
+          "summary": "Barry enforced change control by protecting the main branch, requiring pull requests with CI checks, using one branch per Jira story, linking PR titles to Jira, and merging with squash and merge.",
           "repo": "SECOM_Pipeline",
           "path": "docs/workflow.md",
           "heading": "Way of working > Branches and pull requests",
@@ -757,7 +729,7 @@
           "project": "SECOM Pipeline",
           "source_type": "github_readme",
           "verified_by": "self",
-          "quote": "`main` is protected: changes arrive only through a pull request, and the required CI checks must pass before merge.",
+          "quote": "`main` is protected: changes arrive only through a pull request, and the required CI checks must pass before merge. Nobody pushes to `main` directly.",
           "approved": false
         }
       ]
